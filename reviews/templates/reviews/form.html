@@ -1,0 +1,95 @@
+{% extends "reviews/base.html" %}
+{% load i18n site_tags static %}
+{% block analytics %}{% endblock %}
+{% block extra_scripts %}
+<script src="{% static 'reviews/text-counter.js' %}" defer></script>
+<script src="{% static 'reviews/form.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+{% autoescape off %}
+{% translate '{count}/{limit} tekens' as count_label %}
+{% translate 'Gebruik maximaal {limit} tekens.' as length_label %}
+{% translate 'Dit veld is verplicht.' as required_label %}
+{% translate 'Uw review wordt ingediend…' as progress_label %}
+{% translate 'We konden de ontvangst niet bevestigen. Uw invoer is bewaard. Probeer opnieuw met dit formulier; dezelfde inzending wordt niet dubbel opgeslagen.' as retry_label %}
+{% translate 'De beveiligingscontrole is mislukt. Kopieer uw invoer voordat u de pagina opnieuw laadt; daarna kunt u opnieuw indienen.' as reload_label %}
+{% endautoescape %}
+<main id="main" class="reviews-page reviews-page--form">
+  <h1>{% translate "Schrijf een review" %}</h1>
+  <p>{% translate "Elke review wordt voor publicatie beoordeeld en verschijnt in de oorspronkelijke taal." %}</p>
+  <p>{% translate "Een review indienen is vrijwillig." %}</p>
+  <a class="review-back-link" href="{% site_url 'reviews' %}"><span aria-hidden="true">←</span> {% translate "Terug naar reviews" %}</a>
+  <div id="review-form-region" data-review-form-region>
+  <form id="review-form" class="review-form" method="post" action="{% site_url 'review_create' %}"
+        data-success-url="{% site_url 'review_success' %}"
+        data-count-label="{{ count_label|force_escape }}"
+        data-length-label="{{ length_label|force_escape }}"
+        data-required-label="{{ required_label|force_escape }}">
+    {% csrf_token %}
+    <input type="hidden" name="intent" value="submit">
+    {{ form.website }}{{ form.form_token }}{{ form.verification_token }}
+    {% if language_confirmation %}
+    <section class="reviews-notice" role="alert" aria-labelledby="review-language-title">
+      <h2 id="review-language-title">{% translate "Taal wijzigen? Uw niet-ingediende invoer gaat verloren." %}</h2>
+      <button class="button" type="submit" name="intent" value="stay" formnovalidate>{% translate "Blijven" %}</button>
+      <a href="{{ leave_url }}">{% translate "Doorgaan zonder opslaan" %}</a>
+    </section>
+    {% endif %}
+    {% if form.errors or protection_message %}
+    <section id="review-errors" class="reviews-notice reviews-errors" role="alert" tabindex="-1" aria-labelledby="review-errors-title">
+      <h2 id="review-errors-title">{% translate "Controleer uw invoer" %}</h2>
+      {% if protection_message %}<p>{{ protection_message }}</p>{% endif %}
+      {% if form.errors %}<ul>{% for field in form %}{% for error in field.errors %}<li><a href="#{{ field.id_for_label|default:'id_rating_0' }}">{{ field.label }}: {{ error }}</a></li>{% endfor %}{% endfor %}</ul>{% endif %}
+    </section>
+    {% endif %}
+    <fieldset class="review-rating" {% if form.rating.errors %}aria-describedby="id_rating_error"{% endif %}>
+      <legend>{{ form.rating.label }} *</legend>
+      {% for radio in form.rating %}
+      <label for="{{ radio.id_for_label }}">
+        {{ radio.tag }}
+        <span class="review-rating__star" aria-hidden="true"><svg viewBox="0 0 122.88 117.1" focusable="false"><path d="M64.42,2,80.13,38.7,120,42.26a3.2,3.2,0,0,1,1.82,5.62h0L91.64,74.18l8.9,39A3.19,3.19,0,0,1,98.12,117a3.27,3.27,0,0,1-2.46-.46L61.41,96.1,27.07,116.64a3.18,3.18,0,0,1-4.38-1.09,3.14,3.14,0,0,1-.37-2.38h0l8.91-39L1.09,47.88a3.24,3.24,0,0,1-.32-4.52,3.32,3.32,0,0,1,2.29-1l39.72-3.56L58.49,2a3.24,3.24,0,0,1,5.93,0Z"/></svg></span>
+        <span class="visually-hidden">{% blocktranslate with rating=radio.choice_label %}{{ rating }} op 5 sterren{% endblocktranslate %}</span>
+      </label>
+      {% endfor %}
+      {% if form.rating.errors %}<div id="id_rating_error">{{ form.rating.errors }}</div>{% endif %}
+    </fieldset>
+    {% for field in form %}
+      {% if field.name == 'display_name' or field.name == 'car_description' or field.name == 'text' %}
+      <div class="review-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+        <p id="{{ field.id_for_label }}_helptext">{{ field.help_text }}</p>
+        {{ field }}
+        <span id="{{ field.id_for_label }}_count" class="review-count" hidden></span>
+        <span id="{{ field.id_for_label }}_length_error" class="review-length-error" aria-live="polite"></span>
+        <div id="{{ field.id_for_label }}_error" {% if not field.errors %}hidden{% endif %}>{{ field.errors }}</div>
+      </div>
+      {% endif %}
+    {% endfor %}
+    {% if challenge %}
+    <div class="review-field">
+      <label for="{{ form.verification_answer.id_for_label }}">{{ form.verification_answer.label }}: {{ challenge.question }}</label>
+      <p id="id_verification_answer_helptext">{% translate "Beantwoord deze korte controlesom zodat we uw review kunnen ontvangen." %}</p>
+      {{ form.verification_answer }}
+    </div>
+    {% endif %}
+    <div class="review-publication-notice">
+      <p>{{ notice_display.body }}</p>
+      <p>{{ notice_display.privacy_prefix }} <a href="{{ notice_display.privacy_url }}">{{ notice_display.privacy_label }}</a>.</p>
+    </div>
+    <button class="button" type="submit" name="intent" value="submit">{% translate "Review indienen" %}</button>
+  </form>
+  </div>
+  <p id="review-submit-status" role="status" tabindex="-1"
+     data-progress="{{ progress_label|force_escape }}"
+     data-retry="{{ retry_label|force_escape }}"
+     data-reload="{{ reload_label|force_escape }}"></p>
+  <dialog id="review-language-dialog" class="review-language-dialog" aria-labelledby="review-language-dialog-title">
+    <h2 id="review-language-dialog-title">{% translate 'Taal wijzigen? Uw niet-ingediende invoer gaat verloren.' %}</h2>
+    <p>{% translate 'Een lopende inzending kan al ontvangen zijn. Van taal veranderen maakt deze niet ongedaan.' %}</p>
+    <form method="dialog" class="reviews-actions">
+      <button class="button" value="stay" autofocus>{% translate 'Blijven' %}</button>
+      <button class="button" value="leave">{% translate 'Doorgaan zonder opslaan' %}</button>
+    </form>
+  </dialog>
+</main>
+{% endblock %}

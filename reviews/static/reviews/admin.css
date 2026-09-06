@@ -1,0 +1,23 @@
+.review-reply { max-width: 48rem; }
+.review-reply textarea { box-sizing: border-box; width: 100%; max-width: 100%; font: inherit; }
+.review-reply p, .review-reply a, .review-reply button { overflow-wrap: anywhere; }
+.object-tools li form { margin: 0; }
+.object-tools .review-admin-action {
+  border: 0;
+  border-radius: 4px;
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  background: var(--object-tools-bg);
+  color: var(--object-tools-fg);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.object-tools .review-admin-action:hover,
+.object-tools .review-admin-action:focus-visible {
+  background: var(--object-tools-hover-bg);
+}

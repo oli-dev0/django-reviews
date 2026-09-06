@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.mo
+*.sqlite3
+.env
+.venv/
+.coverage
+.pytest_cache/
+htmlcov/
+staticfiles/
+.DS_Store

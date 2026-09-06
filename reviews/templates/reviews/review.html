@@ -1,0 +1,21 @@
+{% load i18n tz %}
+{% timezone "Europe/Brussels" %}
+<article class="review" id="review-{{ review.public_id }}" tabindex="-1" aria-labelledby="review-name-{{ review.public_id }} review-rating-{{ review.public_id }}">
+  <div class="review-header">
+    <h2 id="review-name-{{ review.public_id }}">{{ review.display_name }}</h2>
+    <time datetime="{{ review.submitted_at|date:'Y-m-d' }}">{{ review.submitted_at|date:"DATE_FORMAT" }}</time>
+  </div>
+  <div id="review-rating-{{ review.public_id }}" class="review-stars" role="img" aria-label="{% blocktranslate with rating=review.rating %}{{ rating }} op 5 sterren{% endblocktranslate %}">
+    {% for star in "12345" %}<svg class="{% if forloop.counter <= review.rating %}is-filled{% endif %}" viewBox="0 0 122.88 117.1" aria-hidden="true" focusable="false"><path d="M64.42,2,80.13,38.7,120,42.26a3.2,3.2,0,0,1,1.82,5.62h0L91.64,74.18l8.9,39A3.19,3.19,0,0,1,98.12,117a3.27,3.27,0,0,1-2.46-.46L61.41,96.1,27.07,116.64a3.18,3.18,0,0,1-4.38-1.09,3.14,3.14,0,0,1-.37-2.38h0l8.91-39L1.09,47.88a3.24,3.24,0,0,1-.32-4.52,3.32,3.32,0,0,1,2.29-1l39.72-3.56L58.49,2a3.24,3.24,0,0,1,5.93,0Z"/></svg>{% endfor %}
+  </div>
+  <p class="review-text">{{ review.text }}</p>
+  {% if review.owner_reply %}
+  <section class="review-reply" aria-labelledby="reply-title-{{ review.public_id }}">
+    <h3 id="reply-title-{{ review.public_id }}">{% translate "Reactie van de organisatie" %}</h3>
+    <time datetime="{{ review.reply_published_at|date:'Y-m-d' }}">{{ review.reply_published_at|date:"DATE_FORMAT" }}</time>
+    {% if review.reply_updated_at %}<p>{% translate "Bijgewerkt" %}: <time datetime="{{ review.reply_updated_at|date:'Y-m-d' }}">{{ review.reply_updated_at|date:"DATE_FORMAT" }}</time></p>{% endif %}
+    <p class="review-text">{{ review.owner_reply }}</p>
+  </section>
+  {% endif %}
+</article>
+{% endtimezone %}

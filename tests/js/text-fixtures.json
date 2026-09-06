@@ -1,0 +1,9 @@
+[
+  {"input":" \r\nBonjour\rMerci\r\n ","cleaned":"Bonjour\nMerci","count":13},
+  {"input":"\u001c\u0085\u00a0 é \u3000","cleaned":"é","count":1},
+  {"input":"😀","cleaned":"😀","count":1},
+  {"input":"é","cleaned":"é","count":2},
+  {"input":"👩‍👩‍👧‍👦","cleaned":"👩‍👩‍👧‍👦","count":7},
+  {"input":"\ufefftexte\ufeff","cleaned":"\ufefftexte\ufeff","count":7},
+  {"input":" \r\n\t\u001f","cleaned":"","count":0}
+]

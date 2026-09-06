@@ -1,0 +1,28 @@
+{% load i18n static site_tags %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Reviews" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'site/base.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="/">{% translate "Example site" %}</a>
+    <nav aria-label="{% translate 'Main navigation' %}">
+      <a href="{% site_url 'reviews' %}">{% translate "Reviews" %}</a>
+      <a class="button button--small" href="{% site_url 'review_create' %}">{% translate "Write a review" %}</a>
+    </nav>
+  </header>
+  <div class="site-shell">
+    {% block content %}{% endblock %}
+  </div>
+  <footer class="site-footer">
+    <p>{% translate "Example site" %}</p>
+  </footer>
+  {% block analytics %}{% endblock %}
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

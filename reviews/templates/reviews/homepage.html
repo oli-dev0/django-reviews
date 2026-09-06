@@ -1,0 +1,32 @@
+{% load i18n l10n site_tags %}
+{% site_url 'reviews' as reviews_url %}
+<section class="home-reviews" id="reviews" aria-labelledby="home-reviews-title"
+  data-review-carousel>
+  <div class="section-heading">
+    <div>
+      <h2 id="home-reviews-title">{% translate "Reviews" %}</h2>
+      {% if review_statistics.count %}
+      <div class="home-reviews__summary">
+        <p class="home-reviews__summary-copy"><strong class="home-reviews__summary-average">{{ review_statistics.average|localize }}</strong><span>{% blocktranslate count total=review_statistics.count %}op {{ total }} review{% plural %}op {{ total }} reviews{% endblocktranslate %}</span></p>
+        <div class="home-reviews__summary-stars" role="img" aria-label="{{ review_statistics.average|localize }} {% translate 'op 5 sterren' %}">
+          {% for star in review_statistics.stars %}<svg class="{% if star %}is-filled{% endif %}" viewBox="0 0 122.88 117.1" aria-hidden="true" focusable="false"><path d="M64.42,2,80.13,38.7,120,42.26a3.2,3.2,0,0,1,1.82,5.62h0L91.64,74.18l8.9,39A3.19,3.19,0,0,1,98.12,117a3.27,3.27,0,0,1-2.46-.46L61.41,96.1,27.07,116.64a3.18,3.18,0,0,1-4.38-1.09,3.14,3.14,0,0,1-.37-2.38h0l8.91-39L1.09,47.88a3.24,3.24,0,0,1-.32-4.52,3.32,3.32,0,0,1,2.29-1l39.72-3.56L58.49,2a3.24,3.24,0,0,1,5.93,0Z"/></svg>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="home-reviews__actions">
+      <a class="button button--outline" href="{{ reviews_url }}">{% translate "Bekijk alle reviews" %}</a>
+      <a class="button" href="{% site_url 'review_create' %}">{% translate "Schrijf een review" %} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  {% if homepage_reviews %}
+  <p class="home-reviews__latest">{% translate "Laatste 10 reviews:" %}</p>
+  <div class="home-reviews__track" id="home-reviews-track" tabindex="0" role="region" aria-labelledby="home-reviews-title">
+    {% for review in homepage_reviews %}
+      {% include "reviews/homepage_card.html" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>{% translate "Nog geen reviews. Deel als eerste uw ervaring." %}</p>
+  {% endif %}
+</section>

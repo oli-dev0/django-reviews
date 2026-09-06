@@ -1,0 +1,18 @@
+{% extends "admin/change_form.html" %}
+{% load admin_urls %}
+{% block object-tools-items %}
+{{ block.super }}
+<li><a href="{% url 'site_admin:reviews_review_reply' original.pk %}">Antwoord beheren</a></li>
+<li>
+  <form method="post" action="{% url 'site_admin:reviews_review_approve' original.pk %}">
+    {% csrf_token %}
+    <button class="review-admin-action review-admin-action--approve" type="submit">Goedkeuren</button>
+  </form>
+</li>
+<li>
+  <form method="post" action="{% url 'site_admin:reviews_review_reject' original.pk %}">
+    {% csrf_token %}
+    <button class="review-admin-action review-admin-action--reject" type="submit">Afwijzen</button>
+  </form>
+</li>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "admin/change_list.html" %}
+{% block search %}
+<nav aria-label="Reviewselecties">
+<a href="?status__exact=pending">In afwachting</a> ·
+<a href="?delivery=failed">Mislukte meldingen</a> ·
+<a href="?delivery=pending">Openstaande meldingen</a> ·
+<a href="?">Alle reviews</a>
+</nav>
+{{ block.super }}
+{% endblock %}

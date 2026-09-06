@@ -1,0 +1,13 @@
+{% extends "reviews/base.html" %}
+{% load i18n site_tags %}
+{% block analytics %}{% endblock %}
+{% block content %}
+<main id="main" class="reviews-page reviews-page--form">
+  <h1>{% translate "Bedankt voor uw review" %}</h1>
+  <p>{% translate "Uw review is ontvangen en wacht op goedkeuring. Deze is nog niet zichtbaar op de website. Kom later nog eens kijken." %}</p>
+  <div class="reviews-actions reviews-actions--success">
+    <a class="button" href="{% site_url 'reviews' %}">{% translate "Reviews bekijken" %}</a>
+    <a class="review-back-link" href="{% site_url 'home' %}"><span aria-hidden="true">←</span> {% translate "Terug naar home" %}</a>
+  </div>
+</main>
+{% endblock %}

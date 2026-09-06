@@ -1,0 +1,246 @@
+msgid ""
+msgstr "Project-Id-Version: django-reviews\nPO-Revision-Date: 2026-09-06 00:00+0200\nLast-Translator: \nLanguage-Team: en\nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: reviews/constants.py
+msgid "Door uw review in te dienen, gaat u akkoord met publicatie van uw review, naam (indien ingevuld) en datum na goedkeuring. Uw autogegevens blijven privé."
+msgstr "By submitting your review, you agree to publication of your review, name (if provided) and date after approval. Your car details remain private."
+
+msgid "Lees onze"
+msgstr "Read our"
+
+msgid "privacyverklaring"
+msgstr "privacy notice"
+
+msgid "Dit veld is verplicht."
+msgstr "This field is required."
+
+#, python-format
+msgid "Gebruik maximaal %(limit_value)d tekens."
+msgstr "Use no more than %(limit_value)d characters."
+
+msgid "Dit veld bevat een ongeldig teken."
+msgstr "This field contains an invalid character."
+
+msgid "Beoordeling"
+msgstr "Rating"
+
+msgid "Kies een beoordeling."
+msgstr "Choose a rating."
+
+msgid "Kies een beoordeling van 1 tot 5."
+msgstr "Choose a rating from 1 to 5."
+
+msgid "Naam (optioneel)"
+msgstr "Name (optional)"
+
+msgid "Auto"
+msgstr "Car"
+
+msgid "Review"
+msgstr "Review"
+
+msgid "Antwoord op de controlesom"
+msgstr "Verification answer"
+
+msgid "Los de controlesom op en dien uw review opnieuw in."
+msgstr "Solve the verification calculation and submit your review again."
+
+msgid "Uw review is niet ingediend. Probeer het opnieuw."
+msgstr "Your review was not submitted. Please try again."
+
+msgid "Te veel pogingen. Probeer het later opnieuw."
+msgstr "Too many attempts. Please try again later."
+
+msgid "Indienen is tijdelijk niet mogelijk. Uw invoer blijft behouden. Probeer het opnieuw."
+msgstr "Submission is temporarily unavailable. Your entries are preserved. Please try again."
+
+msgid "Schrijf een review"
+msgstr "Write a review"
+
+msgid "Anoniem"
+msgstr "Anonymous"
+
+msgid "Uw beoordeling"
+msgstr "Your rating"
+
+msgid "Welke auto werd gereinigd?"
+msgstr "Which car was washed?"
+
+msgid "Uw review"
+msgstr "Your review"
+
+msgid "Vermeld alleen het merk en model, bijvoorbeeld Volkswagen Golf. Deze informatie helpt ons uw ervaring na te kijken en wordt niet gepubliceerd."
+msgstr "Enter only the make and model, for example Volkswagen Golf. This helps us check your experience and will not be published."
+
+msgid "Uw review verschijnt in de oorspronkelijke taal."
+msgstr "Your review appears in its original language."
+
+msgid "Laat leeg om als Anoniem te verschijnen."
+msgstr "Leave blank to appear as Anonymous."
+
+msgid "Deze review is niet meer beschikbaar. Bekijk hieronder de andere reviews."
+msgstr "This review is no longer available. Browse the other reviews below."
+
+msgid "Gemiddelde van alle reviews"
+msgstr "Average of all reviews"
+
+#, python-format
+msgid "%(total)s review"
+msgid_plural "%(total)s reviews"
+msgstr[0] "%(total)s review"
+msgstr[1] "%(total)s reviews"
+
+msgid "op 5 sterren"
+msgstr "out of 5 stars"
+
+msgid "Verdeling van de beoordelingen"
+msgstr "Rating breakdown"
+
+msgid "Filter op sterren"
+msgstr "Filter by stars"
+
+msgid "Alle beoordelingen"
+msgstr "All ratings"
+
+msgid "Geen gepubliceerde reviews met deze beoordeling. Klik op de geselecteerde ster om het filter te wissen."
+msgstr "No published reviews with this rating. Click the selected star to clear the filter."
+
+msgid "Nog geen reviews. Deel als eerste uw ervaring."
+msgstr "No reviews yet. Be the first to share your experience."
+
+msgid "Reviewpagina’s"
+msgstr "Review pages"
+
+msgid "Vorige"
+msgstr "Previous"
+
+msgid "Volgende"
+msgstr "Next"
+
+#, python-format
+msgid "Pagina %(number)s"
+msgstr "Page %(number)s"
+
+#, python-format
+msgid "%(rating)s op 5 sterren"
+msgstr "%(rating)s out of 5 stars"
+
+msgid "Reactie van de organisatie"
+msgstr "Response from the organization"
+
+msgid "Bijgewerkt"
+msgstr "Updated"
+
+msgid "Elke review wordt voor publicatie beoordeeld en verschijnt in de oorspronkelijke taal."
+msgstr "Each review is checked before publication and appears in its original language."
+
+msgid "Een review indienen is vrijwillig."
+msgstr "Submitting a review is voluntary."
+
+msgid "Terug naar reviews"
+msgstr "Back to reviews"
+
+msgid "Taal wijzigen? Uw niet-ingediende invoer gaat verloren."
+msgstr "Change language? Your unsent entries will be lost."
+
+msgid "Blijven"
+msgstr "Stay"
+
+msgid "Doorgaan zonder opslaan"
+msgstr "Continue without saving"
+
+msgid "Controleer uw invoer"
+msgstr "Check your entries"
+
+msgid "Beantwoord deze korte controlesom zodat we uw review kunnen ontvangen."
+msgstr "Please answer this short calculation so we can accept your review."
+
+msgid "Dat antwoord is niet juist. Probeer het opnieuw."
+msgstr "That answer is incorrect. Please try again."
+
+msgid "Privacyverklaring"
+msgstr "Privacy notice"
+
+msgid "Contactgegevens"
+msgstr "Contact details"
+
+msgid "Review indienen"
+msgstr "Submit review"
+
+msgid "Bedankt voor uw review"
+msgstr "Thank you for your review"
+
+msgid "Uw review is ontvangen en wacht op goedkeuring. Deze is nog niet zichtbaar op de website. Kom later nog eens kijken."
+msgstr "Your review has been received and is awaiting approval. It is not visible on the website yet. Please check back later."
+
+msgid "Reviews bekijken"
+msgstr "View reviews"
+
+msgid "Terug naar home"
+msgstr "Back to home"
+
+#, python-format
+msgid "%(average)s op 5 uit %(total)s gepubliceerde review."
+msgid_plural "%(average)s op 5 uit %(total)s gepubliceerde reviews."
+msgstr[0] "%(average)s out of 5 from %(total)s published review."
+msgstr[1] "%(average)s out of 5 from %(total)s published reviews."
+
+#, python-format
+msgid "%(number)s ster"
+msgid_plural "%(number)s sterren"
+msgstr[0] "%(number)s star"
+msgstr[1] "%(number)s stars"
+
+#, python-format
+msgid "%(total)s review met"
+msgid_plural "%(total)s reviews met"
+msgstr[0] "%(total)s review with"
+msgstr[1] "%(total)s reviews with"
+
+msgid "{count}/{limit} tekens"
+msgstr "{count}/{limit} characters"
+
+#: reviews/templates/reviews/form.html
+msgid "Gebruik maximaal {limit} tekens."
+msgstr "Use no more than {limit} characters."
+
+#: reviews/templates/reviews/form.html
+msgid "Uw review wordt ingediend…"
+msgstr "Submitting your review…"
+
+#: reviews/templates/reviews/form.html
+msgid "We konden de ontvangst niet bevestigen. Uw invoer is bewaard. Probeer opnieuw met dit formulier; dezelfde inzending wordt niet dubbel opgeslagen."
+msgstr "We could not confirm receipt. Your entries are preserved. Try again with this form; the same submission will not be saved twice."
+
+#: reviews/templates/reviews/form.html
+msgid "De beveiligingscontrole is mislukt. Kopieer uw invoer voordat u de pagina opnieuw laadt; daarna kunt u opnieuw indienen."
+msgstr "The security check failed. Copy your entries before reloading the page; you can then submit again."
+
+#: reviews/templates/reviews/form.html
+msgid "Een lopende inzending kan al ontvangen zijn. Van taal veranderen maakt deze niet ongedaan."
+msgstr "A submission in progress may already have been received. Changing language does not undo it."
+
+msgid "Reviews"
+msgstr "Reviews"
+
+msgid "Bekijk alle reviews"
+msgstr "View all reviews"
+
+#: reviews/templates/reviews/homepage.html
+msgid "Laatste 10 reviews:"
+msgstr "Latest 10 reviews:"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Lees meer"
+msgstr "Read more"
+
+msgid "Reviews pauzeren"
+msgstr "Pause reviews"
+
+msgid "Reviews hervatten"
+msgstr "Resume reviews"
+
+msgid "Reviews {start} tot {end} van {total}"
+msgstr "Reviews {start} to {end} of {total}"

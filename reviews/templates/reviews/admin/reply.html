@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% load site_csp %}
+{% block extrahead %}{{ block.super }}{% site_csp_nonce_attr media %}{% endblock %}
+{% block content %}
+<div class="review-reply">
+<p>Het antwoord is alleen openbaar zolang de review is goedgekeurd. Moderatie gebeurt afzonderlijk in de reviewlijst.</p>
+<form method="post">{% csrf_token %}
+{{ form.non_field_errors }}
+{{ form.owner_reply.errors }}
+<p>{{ form.owner_reply.label_tag }}</p>
+{{ form.owner_reply }}
+<p id="reply-count">Maximaal 1.000 tekens na het verwijderen van witruimte aan het begin en einde.</p>
+<p id="reply-warning" role="status" aria-live="polite"></p>
+<button type="submit" name="operation" value="save">Antwoord opslaan</button>
+<p><a href="{% url 'site_admin:reviews_review_change' original.pk %}">Terug en niet-opgeslagen wijzigingen verwerpen</a></p>
+</form>
+{% if original.owner_reply %}
+<form method="post">{% csrf_token %}
+<p>Antwoord verwijderen wist ook de antwoorddatums. De review blijft behouden.</p>
+<button type="submit" name="operation" value="remove">Antwoord verwijderen</button>
+</form>
+{% endif %}
+</div>
+{% endblock %}
