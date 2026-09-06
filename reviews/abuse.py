@@ -195,7 +195,7 @@ def consume_attempt(ip_hash, *, now=None):
 
 
 def reserve_acceptance(ip_hash, *, now=None):
-    """Ticket 03 must call inside the receipt/review transaction; errors propagate."""
+    """Call inside the receipt/review transaction; errors propagate."""
     row = lock_quota(ip_hash, now=now)
     if row.accepted_count >= settings.REVIEWS_IP_LIMIT:
         return False

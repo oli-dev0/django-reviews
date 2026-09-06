@@ -10,5 +10,5 @@
   delivery. Ambiguous delivery is surfaced for explicit owner recovery rather
   than automatically resent.
 - The feature reuses the host project's owner authorization, Django Admin, and
-  transactional email configuration; it introduces no public API or native
-  mobile client.
+  transactional email configuration so integration follows the host's access
+  and delivery policies.

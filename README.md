@@ -50,7 +50,9 @@ requires its migrations and configured transactional backend.
    namespace. The [host integration reference](./examples/host_integration/)
    contains a route snippet.
 4. Provide the integration points above and the settings in
-   [`.env.example`](./.env.example), using project-specific values.
+   [the settings example](./examples/host_integration/settings_example.py),
+   including `ReviewPrivacyMiddleware`. Use [`.env.example`](./.env.example)
+   for host-specific environment values.
 5. Run migrations, collect the app's static files, and compile the locale
    catalogs from the host project.
 6. Add the app's public and Admin templates to the host template contract.
@@ -63,15 +65,12 @@ It does not contain default credentials or production hosts.
 
 ## Documentation
 
-- [Overview](./docs/overview.md)
 - [Implementation guide](./docs/implementation.md)
-- [Backend and web contract](./docs/tech-backend-web-api.md)
 - [Services and selectors](./docs/services-selectors.md)
 - [Database model](./docs/database.md)
 - [Design decisions](./docs/decisions.md)
 - [Localization](./docs/locale.md)
-- [API boundary](./docs/api.md)
-- [Testing boundary](./docs/tests-backend-web-api.md)
+- [Testing](./docs/testing.md)
 
 ## Tests
 
