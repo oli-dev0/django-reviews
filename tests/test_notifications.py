@@ -155,6 +155,24 @@ class NotificationTests(TestCase):
             self.assertEqual(self.retry().status, "sent")
         self.assertEqual(Email.objects.count(), 1)
 
+    def test_retry_after_queued_email_fails_uses_authoritative_email_status(self):
+        with patch.object(Email, "dispatch", return_value=STATUS.queued):
+            self.assertEqual(
+                notifications.send_owner_notification(self.review.pk).status, "queued"
+            )
+        self.review.refresh_from_db()
+        email_id = self.review.notification_email_id
+        # A queue worker updates the email without updating the review snapshot.
+        Email.objects.filter(pk=email_id).update(status=STATUS.failed)
+        with patch.object(Email, "dispatch", return_value=STATUS.sent) as dispatch:
+            self.assertEqual(self.retry().status, "sent")
+            self.assertEqual(self.retry().status, "sent")
+        dispatch.assert_called_once()
+        self.review.refresh_from_db()
+        self.assertEqual(self.review.notification_email_id, email_id)
+        self.assertEqual(self.review.notification_status, "sent")
+        self.assertEqual(Email.objects.count(), 1)
+
     def test_known_failure_retry_reuses_email(self):
         with patch.object(Email, "dispatch", return_value=STATUS.failed):
             self.assertEqual(

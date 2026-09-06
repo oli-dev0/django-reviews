@@ -3,8 +3,8 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from django.core.signing import loads
-from django.db import DatabaseError
-from django.test import Client, TestCase, override_settings
+from django.db import DatabaseError, connection
+from django.test import Client, TestCase, TransactionTestCase, override_settings
 from django.utils import timezone
 
 from reviews import abuse
@@ -15,6 +15,43 @@ from reviews.models import (
 )
 from tests.test_selectors import public_review
 from tests.test_models_and_forms import review_data
+
+
+class AtomicRequestSubmissionTests(TransactionTestCase):
+    def test_acceptance_commits_before_notification_with_atomic_requests_enabled(self):
+        token = abuse.create_form_token(
+            "nl", now=(timezone.now() - timedelta(seconds=10)).timestamp()
+        )
+        protection = abuse.ProtectionDecision(
+            abuse.Outcome.ALLOWED, abuse.read_signed_attempt(token)
+        )
+
+        delivery_state = []
+
+        def notify(review_id):
+            delivery_state.append((
+                connection.in_atomic_block,
+                Review.objects.filter(pk=review_id).exists(),
+                ReviewSubmissionReceipt.objects.filter(review_id=review_id).exists(),
+            ))
+
+        with (
+            patch.dict(connection.settings_dict, {"ATOMIC_REQUESTS": True}),
+            patch.object(abuse, "inspect_submission", return_value=protection),
+            patch(
+                "reviews.services.notifications.send_owner_notification",
+                side_effect=notify,
+            ) as send,
+        ):
+            response = self.client.post(
+                "/nl/reviews/schrijven/",
+                {"rating": "5", "car_description": "Golf", "text": "Goed", "form_token": token},
+                HTTP_HOST="reviews.localhost",
+            )
+        self.assertRedirects(response, "/nl/reviews/bedankt/", fetch_redirect_response=False)
+        send.assert_called_once()
+        self.assertEqual(delivery_state, [(False, True, True)])
+        self.assertEqual(Review.objects.count(), 1)
 
 
 class ReviewViewTests(TestCase):

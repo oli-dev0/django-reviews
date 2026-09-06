@@ -87,7 +87,8 @@ def _prepare(review_id, *, retry):
         email = review.notification_email
         if email and email.status in {STATUS.sent, STATUS.queued, STATUS.requeued}:
             return None, None, _reconcile(review, email)
-        if review.notification_status in {
+        # Only fall back to stored state when the durable email is gone.
+        if email is None and review.notification_status in {
             Review.NotificationStatus.SENT,
             Review.NotificationStatus.QUEUED,
         }:
