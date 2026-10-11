@@ -1,17 +1,17 @@
 # Django Reviews Showcase
 
 A copyable Django feature slice for moderated, multilingual customer reviews.
-The showcase also includes focused tests, host-integration snippets, and a
-small frontend shell to adapt.
+It also includes focused tests, host-integration snippets, and a small
+frontend shell you can adapt.
 
 ## Demonstrates
 
-- public approved-review listings with rating filters and pagination;
+- public listings for approved reviews, with rating filters and pagination;
 - a server-rendered submission form with CSRF, signed form evidence, a
   honeypot, verification challenges, rate limits, and idempotent acceptance;
 - immutable submission evidence and an explicit public-field allowlist;
-- owner moderation, replies, deletion, durable notification state, and
-  explicit recovery for uncertain email delivery;
+- owner moderation, replies, deletion, durable notification state, and a clear
+  recovery path when email delivery is uncertain;
 - progressive enhancement for the form, text counters, review targeting, and
   a homepage carousel;
 - Dutch, French, and English UI catalogs.
@@ -19,11 +19,12 @@ small frontend shell to adapt.
 ## Public boundary
 
 This repository contains the `reviews` Django app and its focused tests. It is
-a showcase and copyable implementation example, not a complete website. It
-intentionally excludes project settings, authentication, a database,
-deployment files, and production data.
+a showcase and copyable implementation example, rather than a complete
+website. It intentionally leaves out project settings, authentication, a
+database, deployment files, and production data.
 
-The app expects the host project to provide these neutral integration points:
+To integrate the app, your host project needs to provide these neutral
+integration points:
 
 - `project.core.form_abuse` and `project.core.client_ip` for challenge and
   trusted-client-IP helpers;
@@ -38,17 +39,18 @@ The app expects the host project to provide these neutral integration points:
 - a `site/base.html` template and the host project's public/admin URL
   namespaces (`site_public` and `site_admin`).
 
-Rename these imports or provide compatible adapters when integrating the app.
-The review app also uses `django-post-office` for durable email records and
-requires its migrations and configured transactional backend.
+When you integrate the app, rename these imports or provide compatible
+adapters. The review app also uses `django-post-office` for durable email
+records, so the host project must include its migrations and configure a
+transactional backend.
 
 ## Integration
 
-1. Copy `reviews/` into the host project's import path.
+1. Copy `reviews/` into your host project's import path.
 2. Add `reviews.apps.ReviewsConfig` to `INSTALLED_APPS`.
 3. Wire the three public views into the host's localized `site_public` URL
    namespace. The [host integration reference](./examples/host_integration/)
-   contains a route snippet.
+   includes a route snippet.
 4. Provide the integration points above and the settings in
    [the settings example](./examples/host_integration/settings_example.py),
    including `ReviewPrivacyMiddleware`. Use [`.env.example`](./.env.example)
@@ -57,11 +59,11 @@ requires its migrations and configured transactional backend.
    catalogs from the host project.
 6. Add the app's public and Admin templates to the host template contract.
 7. Start with the [example frontend](./examples/frontend/README.md), then
-   adapt `site/base.html` and its CSS to the host website.
+   adapt `site/base.html` and its CSS to your host website.
 
-The app uses `REVIEWS_*` settings for token lifetimes, rate limits, trusted
+The app reads `REVIEWS_*` settings for token lifetimes, rate limits, trusted
 proxy ranges, the Admin host, and notification sender/recipient addresses.
-It does not contain default credentials or production hosts.
+It does not include default credentials or production hosts.
 
 ## Documentation
 
@@ -74,9 +76,9 @@ It does not contain default credentials or production hosts.
 
 ## Tests
 
-The folder has no settings module, so the Python tests require a host test
-project that installs the app and its documented adapters. After integration,
-run:
+This folder does not include a settings module, so the Python tests need a host
+test project that installs the app and its documented adapters. After you
+integrate the app, run:
 
 ```bash
 python manage.py test tests
@@ -86,16 +88,16 @@ python manage.py check
 ```
 
 The JavaScript tests only require Node.js. The Python tests are integration
-oriented and are not claimed to run from this folder alone.
+oriented and are not expected to run from this folder alone.
 
 ## Security and privacy
 
-Use a strong private Django `SECRET_KEY`; signed form tokens depend on it.
-Configure trusted proxy ranges conservatively, keep CSRF protection enabled,
-and use a real transactional email backend. The app hashes client IPs rather
-than storing them directly, keeps subject details out of public rendering, and
-requires approval before publication. Review retention, privacy-notice links,
-email access, and Admin authorization against the host project's legal and
-operational requirements.
+Keep your Django `SECRET_KEY` private and use a strong value; signed form
+tokens depend on it. Configure trusted proxy ranges conservatively, keep CSRF
+protection enabled, and use a real transactional email backend. The app hashes
+client IPs rather than storing them directly, keeps subject details out of
+public rendering, and requires approval before publication. Check review
+retention, privacy-notice links, email access, and Admin authorization against
+your host project's legal and operational requirements.
 
 See [`LICENSE`](./LICENSE) for the MIT license.
